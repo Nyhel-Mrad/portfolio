@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nihel Mrad | Portfolio IT</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+    <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm px-4">
+        <div class="container-fluid">
+            <a class="logo text-decoration-none text-dark fw-bold" href="#home">Nihel<span>.dev</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+    <ul class="nav-links mb-0 list-unstyled d-flex align-items-center gap-4">
+        <li><a href="#home">Accueil</a></li>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#resume">Parcours</a></li>
+        <li><a href="#contact">Contact</a></li>
+        
+        <li>
+            <button @click="toggleDarkMode" class="btn btn-sm btn-outline-secondary rounded-circle ms-2" title="Changer de thème">
+                <i :class="isDarkMode ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill'"></i>
+            </button>
+        </li>
+    </ul>
+</div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 text-lg-start text-center">
+                    <h1 class="display-4 fw-bold hero-title">Bonjour, je suis <span class="highlight">Nihel Mrad</span></h1>
+                    <p class="lead mt-3 hero-subtitle">Étudiante en Développement Web & SI à l'ISET Bizerte. Passionnée par le Web Moderne et l'IA.</p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start mt-4 hero-actions">
+                        <a href="#projects" class="btn btn-primary btn-lg">Découvrir mes projets</a>
+                        <a href="#contact" class="btn btn-outline-primary btn-lg">Me contacter</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-5 text-center mt-5 mt-lg-0 hero-visual">
+                    <div class="profile-img-container">
+                        <img src="IMG_0141.JPG" alt="Nihel Mrad" class="img-fluid rounded-circle shadow-lg profile-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-5 bg-white reveal-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="mb-4 section-title text-start">À propos de moi</h2>
+                    <p class="lead text-primary fw-bold">Étudiante en 2ème année DSI (Développement des Systèmes d'Information).</p>
+                    <p class="text-muted">
+                        Actuellement à l'<strong>ISET Bizerte</strong>, je conçois des applications web et exploré des technologies émergentes comme le Machine Learning et le NLP.
+                    </p>
+                    <p class="text-muted">
+                        À la recherche active de stages pour mettre en pratique mes compétences fullstack et contribuer à des projets innovants.
+                    </p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <span>Capacité d'adaptation</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                <span>Esprit analytique</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-5 offset-lg-1 mt-5 mt-lg-0">
+                    <div class="p-4 bg-light rounded-4 shadow-sm border-start border-primary border-4">
+                        <h5 class="mb-3 fw-bold">En résumé</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><strong>Formation :</strong> ISET Bizerte (L2 - DSI)</li>
+                            <li class="mb-2"><strong>Spécialité :</strong> Développement Web & IA</li>
+                            <li class="mb-2"><strong>Localisation :</strong> Bizerte, Tunisie</li>
+                            <li class="mb-2"><strong>Langues :</strong> Arabe, Français, Anglais</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-5 bg-light reveal-section">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Mes Réalisations</h2>
+            
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide" v-for="projet in projets" :key="projet.id">
+                        <div class="card h-100 border-0 shadow-sm hover-shadow">
+                            <div class="position-relative">
+                                <img :src="projet.image" class="card-img-top project-img" :alt="projet.titre">
+                                <span class="position-absolute top-0 end-0 m-3 badge rounded-pill" :class="projet.badgeClass">
+                                    {{ projet.categorie }}
+                                </span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-primary fw-bold">{{ projet.titre }}</h5>
+                                <p class="card-text text-muted flex-grow-1">{{ projet.description }}</p>
+                                <div class="mb-3">
+                                    <span v-for="tech in projet.technologies" :key="tech" class="badge bg-secondary me-1 mb-1">
+                                        {{ tech }}
+                                    </span>
+                                </div>
+                                <a :href="projet.lien" class="btn btn-outline-primary btn-sm mt-auto">En savoir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="container py-5 reveal-section">
+        <h2 class="text-center mb-5 section-title">Mes Compétences</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="p-4 border border-0 rounded shadow-sm bg-white h-100 hover-shadow">
+                    <i class="bi bi-code-slash fs-1 text-primary"></i>
+                    <h4 class="mt-3">Front-End</h4>
+                    <p class="text-muted small">Vue.js, JavaScript (ES6+), HTML5, CSS3, Bootstrap 5</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 border border-0 rounded shadow-sm bg-white h-100 hover-shadow">
+                    <i class="bi bi-server fs-1 text-primary"></i>
+                    <h4 class="mt-3">Back-End & BDD</h4>
+                    <p class="text-muted small">PHP, Python (Flask), MySQL, SQL</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 border border-0 rounded shadow-sm bg-white h-100 hover-shadow">
+                    <i class="bi bi-robot fs-1 text-primary"></i>
+                    <h4 class="mt-3">IA & Data</h4>
+                    <p class="text-muted small">NLP, Scikit-Learn, Naive Bayes, Pandas</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 border border-0 rounded shadow-sm bg-white h-100 hover-shadow">
+                    <i class="bi bi-gear fs-1 text-primary"></i>
+                    <h4 class="mt-3">Outils</h4>
+                    <p class="text-muted small">Git, GitHub, Figma, VS Code</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume" class="py-5 bg-light reveal-section">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Mon Parcours</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2024 - Présent</div>
+                    <div class="timeline-content shadow-sm">
+                        <h4>Licence en Technologies de l'Informatique (DSI)</h4>
+                        <p class="mb-0 text-muted">Institut Supérieur des Études Technologiques de Bizerte (ISET Bizerte).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2023 - 2024</div>
+                    <div class="timeline-content shadow-sm">
+                        <h4>Baccalauréat Scientifique</h4>
+                        <p class="mb-0 text-muted">Obtention du diplôme - Lycée Bizerte.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5 bg-white reveal-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="contact-card p-4 shadow-sm bg-white rounded border">
+                        <h2 class="text-center mb-4">Me Contacter</h2>
+                        <form @submit.prevent="submitContact">
+                            <div class="mb-3">
+                                <label class="form-label">Nom complet</label>
+                                <input v-model="form.nom" type="text" class="form-control" placeholder="Votre nom" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input v-model="form.email" type="email" class="form-control" placeholder="nom@exemple.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea v-model="form.message" class="form-control" rows="4" placeholder="Votre message..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2" :disabled="isSubmitting">
+                                {{ isSubmitting ? 'Envoi en cours...' : 'Envoyer le message' }}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> 
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <div class="social-links mb-3">
+                <a href="https://linkedin.com/in/" target="_blank" class="text-white mx-3 fs-4"><i class="bi bi-linkedin"></i></a>
+                <a href="https://github.com/" target="_blank" class="text-white mx-3 fs-4"><i class="bi bi-github"></i></a>
+                <a href="mailto:nihel@example.com" class="text-white mx-3 fs-4"><i class="bi bi-envelope-fill"></i></a>
+            </div>
+            <p class="small mb-0 text-muted">&copy; 2026 - Conçu par Nihel Mrad</p>
+        </div>
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

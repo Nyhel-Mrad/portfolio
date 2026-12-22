@@ -1,0 +1,237 @@
+:root {
+    --primary-color: #DA70D6;
+    --secondary-color: #F8C8DC;
+    --accent-color: #FAA0A0;
+    --soft-pink: #FFC0CB;
+    --warm-pink: #F89880;
+    --dark-color: #5a3b4d;
+    --light-bg: #fff7fb;
+    --text-color: #6b4b5c;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--light-bg);
+}
+
+.hero-title,
+.hero-subtitle,
+.hero-actions,
+.hero-visual {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.8s ease forwards;
+}
+
+.hero-title { animation-delay: 0.15s; }
+.hero-subtitle { animation-delay: 0.3s; }
+.hero-actions { animation-delay: 0.45s; }
+.hero-visual { animation-delay: 0.6s; }
+
+.reveal-section {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo span { color: var(--primary-color); }
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover { color: var(--primary-color); }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--warm-pink));
+    border: none;
+    color: var(--white);
+}
+
+.btn-outline-primary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline-primary:hover,
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--warm-pink), var(--accent-color));
+    border-color: var(--warm-pink);
+    color: var(--white);
+}
+
+.hero {
+    min-height: 100vh;
+    padding-top: 90px;
+}
+
+.profile-img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border: 4px solid var(--white);
+    transition: transform 0.3s ease;
+}
+
+.profile-img:hover {
+    transform: scale(1.03);
+}
+
+.highlight { color: var(--primary-color); }
+
+.section-title {
+    color: var(--primary-color);
+}
+
+.project-img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.hover-shadow {
+    transition: all 0.3s ease;
+}
+
+.hover-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(218, 112, 214, 0.18) !important;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background: var(--primary-color);
+    top: 0; bottom: 0; left: 20px;
+}
+
+/* Variables par défaut (Mode Clair) */
+:root {
+    --primary-color: #DA70D6;
+    --secondary-color: #F8C8DC;
+    --accent-color: #FAA0A0;
+    --soft-pink: #FFC0CB;
+    --warm-pink: #F89880;
+    --dark-color: #5a3b4d;
+    --light-bg: #fff7fb;
+    --card-bg: #ffffff;
+    --text-color: #6b4b5c;
+    --text-muted: #9a6c7b;
+    --border-color: #f6dce8;
+}
+
+/* Variables du Mode Nuit */
+body.dark-theme {
+    --primary-color: #f29ad6;
+    --secondary-color: #ffcfda;
+    --accent-color: #ff9999;
+    --soft-pink: #ffb6c1;
+    --warm-pink: #ff9f7a;
+    --dark-color: #fff4f8;
+    --light-bg: #2b1720;
+    --card-bg: #402233;
+    --text-color: #fff3f7;
+    --text-muted: #f7dce8;
+    --border-color: #6b4457;
+}
+
+/* Application des variables aux éléments de ton site */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--light-bg);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Adaptation de la Navbar, des cartes et des sections en Mode Nuit */
+.navbar, 
+.card, 
+.contact-card, 
+.timeline-content,
+#about, 
+#skills .bg-white,
+#contact {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Adaptation du texte grisé */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+/* Pour garder la lisibilité des textes des cartes de compétences et d'expérience */
+.card-title, .card-subtitle, h1, h2, h3, h4, h5, h6 {
+    color: var(--text-color) !important;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+    padding-left: 50px;
+}
+
+.timeline-dot {
+    position: absolute;
+    width: 16px; 
+    height: 16px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    left: 13px; 
+    top: 5px;
+}
+
+.timeline-date {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.timeline-content {
+    background: linear-gradient(135deg, var(--white), var(--secondary-color));
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+}
